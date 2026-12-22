@@ -1,0 +1,7 @@
+__pycache__/
+*.blend*
+*.wav
+frames/
+graded/
+*.fx.json
+*.track.json
