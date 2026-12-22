@@ -9,7 +9,7 @@ for n, d in SHOTS: START[n] = t; t += d
 TOTAL = t; F = '/usr/share/fonts/opentype/inter/'
 ss = lambda a, b, x: (lambda t: t*t*(3-2*t))(min(1, max(0, (x-a)/(b-a))))
 # global frame, strength, impact point (fraction of frame), full impact frame?
-HIT = [(276, .55, (.56, .52), 0), (288, .6, (.56, .52), 0), (301, .8, (.60, .32), 0), (324, 1.3, (.50, .33), 1), (360, 1.1, (.43, .33), 1), (470, 1.5, (.64, .30), 1), (520, 1.4, (.62, .72), 1)]
+HIT = [(276, .55, (.56, .52), 0), (288, .6, (.56, .52), 0), (301, .8, (.60, .32), 0), (324, 1.3, (.50, .33), 1), (360, 1.1, (.43, .33), 1), (470, 1.5, (.64, .30), 1), (520, 1.4, (.58, .62), 1)]
 SUBS = [(97, 122, 'Awudluli lapha.', "You're not getting past."), (155, 176, 'Sizobona.', "We'll see.")]
 def font(n, s): return ImageFont.truetype(F+n+'.otf', int(s))
 def grade(a):

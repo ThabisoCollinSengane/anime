@@ -103,11 +103,13 @@ class Film:
         return f
     # ---- S05: haymaker, duck ----
     def S05(self):
-        T = curve([(-1, 118), (5, 124), (12, 152), (19, 180), (30, 189), (44, 235)]); D = curve([(-1, 214), (8, 222), (18, 250), (22, 259), (44, 280)])
-        ca = Clip(self.a, '77_09', 216, 0, (-.72, 0)); cb = Clip(self.b, '02_05', 180, math.pi, (.62, .05)); pt = ca.pose(216).fk()['Head']
+        D = curve([(-1, 214), (8, 222), (18, 250), (22, 259), (44, 280)])
+        ca = Clip(self.a, '77_09', 216, 0, (-.72, 0)); cb = Clip(self.b, '02_05', 93, math.pi, (.62, .05))
         def f(i):
-            pb = cb.pose(T(i)); w = math.exp(-((i-18)/8)**2); sw = (i-18)/8
-            pb.floor(); pb.ik('RightArm', 'RightForeArm', 'RightHand', pt+V(.02-.22*max(-1, min(1.4, sw))**2, -.62*max(-1.2, min(1.4, sw)), .06), w*.92); pb.rot('Hips', axis([0, 0, 1], deg(-10)*sw*w)); self.fists(pb)
+            w = ss(0, 7, i)*(1-ss(29, 41, i)); tw = float(np.interp(i, [0, 9, 13, 18, 23, 29, 42], [0, -38, -40, 6, 48, 50, 0]))   # wind up, whip through, get pulled round by the miss
+            pb = cb.pose(90+i*.25); pb.rot('Hips', axis([0, 0, 1], deg(tw*.25))); pb.rot('Spine', axis([0, 0, 1], deg(tw*.45))); pb.rot('Spine1', axis([0, 0, 1], deg(tw*.45))); pb.rot('Spine', axis([0, 1, 0], -deg(20)*ss(13, 19, i)*(1-ss(30, 42, i)))); pb.shift([-.22*ss(12, 18, i), 0, 0]); pb.floor()
+            K = [0, 8, 13, 15.5, 18, 20.5, 24, 30, 42]; g = V(*[np.interp(i, K, c) for c in ([.45, 1.08, 1.12, .62, -.30, -.30, .06, .18, .30], [.25, .48, .50, .62, .16, -.42, -.62, -.50, .1], [1.45, 1.72, 1.76, 1.68, 1.52, 1.46, 1.28, 1.25, 1.4])])
+            pb.ik('RightArm', 'RightForeArm', 'RightHand', g, w); self.fists(pb)
             pa = ca.pose(D(i)); pa.rot('Spine1', axis([0, 1, 0], deg(-16)*ss(14, 22, i))); pa.rot('Head', axis([0, 1, 0], deg(-18)*ss(14, 22, i))); pa.floor(); self.fists(pa)
             self.key('S05', i, pa, pb, dict(angry=1, grit=.5), dict(angry=1, yell=1-ss(26, 36, i))); e = i/42; o, r = self.shake('S05', i); an = deg(-104+30*e)
             self.camera(base('S05')+i, V(0+3.05*math.cos(an), 2.95*math.sin(an), 1.05-.35*e)+o, V(-.12, 0, 1.22-.12*e), 30, -4+7*e+r, V(-.3, 0, 1.2), 4)
